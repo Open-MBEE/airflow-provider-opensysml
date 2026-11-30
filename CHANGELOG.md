@@ -26,14 +26,14 @@ All notable changes to this provider are recorded here. The format follows
 
 ### Changed
 
-- Requires Airflow 3.2 or later, the first whose task SDK carries the exceptions the provider
-  imports from it (`airflow.sdk.exceptions`); the `kubernetes` extra requires
-  `apache-airflow-providers-cncf-kubernetes` 10.0.0 or later. Both floors, and
-  `opensysml` 0.12.0, are tested in CI beside the current releases on Python 3.10 through
+- Requires Airflow 3.3.2 or later, and `apache-airflow-providers-cncf-kubernetes` 10.17.0
+  or later for the `kubernetes` extra: the lowest releases with no published security
+  advisory (earlier ones include CVE-2026-82355 and CVE-2026-27173). Both floors, and
+  `opensysml` 0.12.1, are tested in CI beside the current releases on Python 3.10 through
   3.14.
 - The package ships `py.typed`, and its source distribution carries the examples and the
   changelog beside the tests that read them.
-- Requires `opensysml` 0.12.0 or later: OpenSysML 0.12.0 made a `Project`/`WhereFeature`
+- Requires `opensysml` 0.12.1 or later: OpenSysML 0.12.0 made a `Project`/`WhereFeature`
   read of a feature a row lacks a `missing-feature` error. The `terrain_ncam` report's
   `StepTable` now selects the pipeline's steps with `WhereType(..., exact = true)`, which
   leaves the fork and join nodes out, so a step that lacks a sizing fails the query rather
